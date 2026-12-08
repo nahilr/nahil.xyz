@@ -94,7 +94,7 @@ function edgeKey(source: string, target: string): { key: string; source: string;
 export async function getVaultGraphData(): Promise<GraphData> {
   if (prod && cachedGraphData) return cachedGraphData
 
-  const entries = await getEnrichedVaultCollection()
+  const entries = await getEnrichedVaultCollection({ includeHidden: true })
   const nodeById = new Map<string, GraphNode>()
   const groupMap = new Map<string, GraphGroup>()
   const uniqueEntries: EnrichedVaultEntry[] = []

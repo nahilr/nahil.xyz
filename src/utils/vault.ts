@@ -11,6 +11,7 @@ const DEFAULT_VAULT_ORDER = Number.POSITIVE_INFINITY
 
 interface GetEnrichedVaultCollectionOptions {
   includeUnlinkable?: boolean
+  includeHidden?: boolean
   type?: string | string[]
 }
 
@@ -224,6 +225,7 @@ export function getVaultFolderDisplayPathFromEntryId(entryId: string): string {
  * - Auto-generates `title` from filename if missing in frontmatter
  * - Preserves original casing/symbols in titles via originalNameMap
  * - Filters out unpublished notes in production (publish: false)
+ * - Excludes hidden notes (hidden: true) unless `includeHidden: true` is passed
  */
 export async function getEnrichedVaultCollection(
   options: GetEnrichedVaultCollectionOptions = {}
@@ -232,11 +234,13 @@ export async function getEnrichedVaultCollection(
     originalNameMap = buildOriginalNameMap(VAULT_CONTENT_PATH)
     metadataOnlyFolderNoteSlugs = buildMetadataOnlyFolderNoteSlugSet(VAULT_CONTENT_PATH)
   }
-  const { includeUnlinkable = false, type } = options
+  const { includeUnlinkable = false, includeHidden = false, type } = options
   const vault = await getCollection('vault', ({ data }) => {
     // In production, filter out unpublished notes
     const published = prod ? data.publish !== false : true
     if (!published) return false
+
+    if (!includeHidden && data.hidden) return false
 
     if (type) {
       const typeArray = Array.isArray(type) ? type : [type]
@@ -280,6 +284,7 @@ export async function getEnrichedVaultCollection(
  * - Handles folder notes (index.md/README.md)
  * - Preserves original names for display
  * - Sorts by order, then folders first, then alphabetically
+ * - Skips entries marked `hidden: true` (still routed, linkable, and graphed)
  */
 export async function getVaultTree(): Promise<VaultNode[]> {
   const entries = await getEnrichedVaultCollection({ includeUnlinkable: true })

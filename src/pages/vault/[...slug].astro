@@ -9,7 +9,7 @@ import { getEnrichedVaultCollection, getVaultFlatList } from '@/utils/vault'
 export const prerender = true
 
 export async function getStaticPaths() {
-  const vault = await getEnrichedVaultCollection()
+  const vault = await getEnrichedVaultCollection({ includeHidden: true })
   return vault.map((entry) => ({
     params: { slug: entry.slug },
     props: { entry, slug: entry.slug }
@@ -30,8 +30,9 @@ const editPath = `https://github.com/nahilr/nahil.xyz/edit/main/src/content/vaul
 // Pagination
 const flatList = await getVaultFlatList()
 const currentIndex = flatList.findIndex((item) => item.slug === slug)
-const prev = flatList[currentIndex - 1]
-const next = flatList[currentIndex + 1]
+// Hidden notes are absent from the flat list (-1), so they get no prev/next links
+const prev = currentIndex > 0 ? flatList[currentIndex - 1] : undefined
+const next = currentIndex >= 0 ? flatList[currentIndex + 1] : undefined
 
 const paginationProps = {
   ...(prev && {

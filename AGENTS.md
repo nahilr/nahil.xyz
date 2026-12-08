@@ -72,6 +72,7 @@ description: 'Description' # Optional string. Brief synopsis shown under header 
 publishDate: 2026-06-16 # Optional date. Document creation date.
 updatedDate: 2026-06-16 # Optional date. Document modification date.
 publish: true # Optional boolean. Default: true. Set to false to exclude from production builds.
+hidden: false # Optional boolean. Default: false. Set true to publish the note and keep it linkable/graphed, but drop it from every listing: vault tree/sidebar, /vault card grid, prev/next pagination, tags, archives, the home recent list, and RSS.
 tags: ['cyber', 'astro'] # Optional string array. Category tags. Duplicates are auto-removed and normalized to lowercase.
 permalink: 'custom-slug' # Optional string. Custom URL override.
 order: 999 # Optional number. Default: 999. Ascending sort order inside tree navigation/indexes.
@@ -217,7 +218,7 @@ sanitizeSlugPart() // Re-exported from vault-link-index, sanitizes a single path
 ## Common Pitfalls
 
 1. **Shiki transformer types**: Always `@ts-ignore` custom transformers due to nested `@shikijs/types` versions
-2. **Visibility filtering**: Use `getEnrichedVaultCollection()` helper, NOT raw `getCollection('vault')` to ensure entries with `publish: false` are filtered out in production.
+2. **Visibility filtering**: Use `getEnrichedVaultCollection()` helper, NOT raw `getCollection('vault')` to ensure entries with `publish: false` are filtered out in production. It also drops `hidden: true` notes by default (listed everywhere), so only route generation (`src/pages/vault/[...slug].astro`) and the graph/backlinks (`src/utils/graph.ts`) pass `{ includeHidden: true }`.
 3. **Vault URL matching**: Slug sanitization lives in **one place**: `sanitizeSlugPart()` in [src/utils/vault-link-index.ts](src/utils/vault-link-index.ts) (re-exported from [src/utils/vault.ts](src/utils/vault.ts)). Both `normalizeVaultSlug()` (permalink map) and the tree-building code in `src/utils/vault.ts` use it. If URL behavior changes, update it there only — never re-implement sanitization locally.
 4. **Line breaks**: `remark-breaks` makes single newlines create `<br>` (different from standard markdown)
 5. **Image paths**:

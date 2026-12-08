@@ -136,6 +136,7 @@ description: "Description"   # Optional. Synopsis shown under headers and in met
 publishDate: 2026-06-16      # Optional. Document creation date.
 updatedDate: 2026-06-16      # Optional. Document last updated date.
 publish: true                # Optional. Set to false to exclude from production builds.
+hidden: false                # Optional. Set to true to publish and keep the note linkable/graphed but drop it from every listing (tree, /vault grid, tags, archives, home, RSS, pagination).
 tags: ["testing", "docs"]    # Optional. Duplicates are auto-removed and normalized to lowercase.
 permalink: "custom-slug"     # Optional. Custom slug override.
 order: 999                   # Optional. Sorting priority in tree navigation/indexes.

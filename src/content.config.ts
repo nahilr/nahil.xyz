@@ -24,6 +24,7 @@ const vault = defineCollection({
       publishDate: z.coerce.date().optional(),
       updatedDate: z.coerce.date().optional(),
       publish: z.boolean().default(true).optional(),
+      hidden: z.boolean().default(false).optional(),
       tags: z
         .array(z.string())
         .nullable()
