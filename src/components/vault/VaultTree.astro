@@ -11,9 +11,18 @@ interface Props {
   title?: string
   class?: string
   collapsed?: boolean
+  sidebarToggleId?: string
 }
 
-const { currentSlug, node, level = 0, title, class: className, collapsed = false } = Astro.props
+const {
+  currentSlug,
+  node,
+  level = 0,
+  title,
+  class: className,
+  collapsed = false,
+  sidebarToggleId
+} = Astro.props
 
 // If no node is passed, we are at the root level so we fetch the tree
 const tree = !node ? await getVaultTree() : null
@@ -32,21 +41,47 @@ const canLink = !!node?.slug && node.showLink !== false
 {
   !node ? (
     <vault-tree class={cn('block text-sm font-sans select-none', className)}>
-      <div class={cn('flex items-center mb-2 px-2', title ? 'justify-between' : 'justify-end')}>
+      <div
+        class={cn(
+          'vault-tree-header flex items-center mb-2.5 px-2',
+          title ? 'justify-between' : 'justify-end'
+        )}
+      >
         {title && (
-          <div class='font-semibold text-foreground flex items-center gap-2'>
-            <Icon name='library' class='size-4' />
-            {title}
-          </div>
+          sidebarToggleId ? (
+            <button
+              id={sidebarToggleId}
+              type='button'
+              class='sidebar-toggle group inline-flex items-center gap-1.5 text-base font-semibold text-foreground/90 hover:text-foreground transition-colors -ml-1.5 pr-2 rounded-lg bg-transparent border border-transparent hover:bg-muted/80 hover:border-border/70 focus-visible:bg-muted/80 focus-visible:border-border/70 cursor-pointer'
+              aria-label='Collapse navigation sidebar'
+              aria-expanded='true'
+              aria-controls='left-sidebar'
+              title='Collapse navigation sidebar'
+            >
+              <span class='sidebar-icon-pill inline-flex items-center justify-center p-1.5 rounded-lg bg-muted/75 border border-border/50 transition-colors group-hover:bg-transparent group-hover:border-transparent group-focus-visible:bg-transparent group-focus-visible:border-transparent'>
+                <Icon name='vault-rail' class='sidebar-toggle-icon size-5.5 shrink-0' />
+              </span>
+              <span class='vault-tree-title leading-none'>{title}</span>
+              <Icon
+                name='chevron-right'
+                class='sidebar-collapse-chevron size-3.5 shrink-0 rotate-180 text-muted-foreground opacity-0 translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0'
+              />
+            </button>
+          ) : (
+            <div class='text-base font-semibold text-foreground flex items-center gap-1.5'>
+              <Icon name='library' class='size-5 shrink-0' />
+              <span class='vault-tree-title leading-none'>{title}</span>
+            </div>
+          )
         )}
         <button
           type='button'
-          class='toggle-all text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md hover:bg-muted'
+          class='toggle-all text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-md hover:bg-muted'
           aria-label='Expand all'
           title='Expand all'
         >
-          <Icon name='expand-all' class='icon-expand size-4' />
-          <Icon name='collapse-all' class='icon-collapse hidden size-4' />
+          <Icon name='expand-all' class='icon-expand size-4.5' />
+          <Icon name='collapse-all' class='icon-collapse hidden size-4.5' />
         </button>
       </div>
       <ul class='space-y-0.5'>

@@ -116,6 +116,9 @@ export const BuiltInIcons = {
   // lucide:library
   library:
     '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></g>',
+  // custom:vault-rail (lucide:library with pinned rail & collapse cue)
+  'vault-rail':
+    '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="rail" d="M4 3v17" /><path class="book-1" d="M8 8v12" /><path class="book-2" d="M12 6v14" /><path class="book-3" d="m16 6 4 14" /><path class="rail-arrow" d="m19 8 4 4-4 4" /></g>',
   // lucide:chevrons-down
   'expand-all':
     '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5" /><path d="m7 9 5 5 5-5" /></g>',
