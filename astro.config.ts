@@ -9,14 +9,14 @@ import remarkMath from 'remark-math'
 import UnoCSS from 'unocss/astro'
 
 // Local integrations
-import remarkWikiLink from './src/plugins/remark-wiki-link.js'
+import peleIntegration from './src/integrations/pele.ts'
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
 import rehypeExternalLinks from './src/plugins/rehype-external-links.ts'
 import rehypeTable from './src/plugins/rehype-table.ts'
 import remarkPele from './src/plugins/remark-pele.ts'
-import peleIntegration from './src/integrations/pele.ts'
 import { remarkAddZoomable, remarkReadingTime } from './src/plugins/remark-plugins.ts'
 import { remarkResolveVaultLinks } from './src/plugins/remark-resolve-vault-links.ts'
+import remarkWikiLink from './src/plugins/remark-wiki-link.js'
 // Shiki
 import {
   addCollapse,
@@ -154,5 +154,10 @@ export default defineConfig({
   },
 
   // [Integrations]
-  integrations: [peleIntegration(), mdx({ optimize: true }), sitemap(), UnoCSS({ injectReset: true })]
+  integrations: [
+    peleIntegration(),
+    mdx({ optimize: true }),
+    sitemap(),
+    UnoCSS({ injectReset: true })
+  ]
 })

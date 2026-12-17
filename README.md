@@ -90,6 +90,18 @@ bun run build
 bun run preview
 ```
 
+### Cloudflare Workers
+
+The project uses the [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/) to deploy static assets. The build needs the private vault submodule checked out at the commit recorded in this repository.
+
+```shell
+bun run build
+bun run deploy:check  # Validate dist/ locally without uploading
+bun run deploy        # Publish dist/ to the configured Worker
+```
+
+Authenticate with `bun run cf auth login` for interactive deployment. Workers Builds uses `git submodule update --init --remote --recursive && bun run build` to fetch the latest vault content on each build, followed by `bun run deploy`. Keep the HTTPS URL in `.gitmodules` so Cloudflare can authenticate to the private vault through its GitHub app. The Worker name and custom 404 behavior are set in [cloudflare.config.ts](cloudflare.config.ts).
+
 ### Maintenance
 
 ```shell

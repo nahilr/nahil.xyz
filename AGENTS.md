@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-This is a **standalone Astro (v7) static site** inspired by [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure), combining a blog with Obsidian-compatible vault integration. Deployed on Cloudflare Pages with Wrangler.
+This is a **standalone Astro (v7) static site** inspired by [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure), combining a blog with Obsidian-compatible vault integration. Deployment targets Cloudflare Workers Static Assets using the Cloudflare CLI (`cf`).
 
 > **Note**: The vault content in `src/content/vault/` is a **git submodule** (`nahilr/vault`). Clone with `git clone --recurse-submodules`, or run `git submodule update --init` after cloning. Update it with `git submodule update --remote src/content/vault`.
 
@@ -34,7 +34,8 @@ This is a **standalone Astro (v7) static site** inspired by [Astro Theme Pure](h
 bun run dev          # Start dev server (localhost:4321)
 bun run build        # Full build: astro check → astro build
 bun run preview      # Preview production build
-bun run deploy       # Deploy to Cloudflare with wrangler
+bun run deploy:check # Validate dist with cf without uploading
+bun run deploy       # Deploy dist to Workers Static Assets
 
 bun run check        # Astro type checking
 bun run check-all    # Run lint → sync → check → format
@@ -207,7 +208,9 @@ sanitizeSlugPart() // Re-exported from vault-link-index, sanitizes a single path
 
 ### Cloudflare Deployment
 
-- Deploy with `bun deploy` (uses `wrangler pages deploy dist`)
+- Run `bun run build` before `bun run deploy:check` or `bun run deploy`. Both use the local `cf` CLI with the prebuilt `dist/` directory.
+- Workers Builds updates the vault with `git submodule update --init --remote --recursive` before building. Keep the HTTPS submodule URL for private GitHub checkout.
+- Worker settings and custom 404 handling live in `cloudflare.config.ts`.
 - Static output mode (`output: 'static'` in [astro.config.ts](astro.config.ts))
 - Site URL: `https://nahil.xyz/`
 

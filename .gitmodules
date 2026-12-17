@@ -1,4 +1,4 @@
 [submodule "vault"]
 	path = src/content/vault
-	url = git@github.com:nahilr/vault.git
+	url = https://github.com/nahilr/vault.git
 	branch = main
