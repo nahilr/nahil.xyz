@@ -59,14 +59,12 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 <meta content={socialImageURL} property='og:image' />
 <meta content='1200' property='og:image:width' />
 <meta content='630' property='og:image:height' />
-{
-  articleDate && (
-    <>
-      <meta content={config.author} property='article:author' />
-      <meta content={articleDate} property='article:published_time' />
-    </>
-  )
-}
+{articleDate && (
+  <>
+    <meta content={config.author} property='article:author' />
+    <meta content={articleDate} property='article:published_time' />
+  </>
+)}
 
 {/* Twitter */}
 <meta content='summary_large_image' property='twitter:card' />
@@ -91,5 +89,13 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 <script
   is:inline
   defer
-  src='https://cloud.umami.is/script.js'
-  data-website-id='14ffce1c-2fe7-4287-8c07-5281940eae5b'></script>
+  src='https://umami.nahil.xyz/script.js'
+  data-website-id='311d29aa-e6ec-49d6-9133-10a339d7f6c2'
+></script>
+
+<script
+  is:inline
+  defer
+  src='https://umami.nahil.xyz/recorder.js'
+  data-website-id='311d29aa-e6ec-49d6-9133-10a339d7f6c2'
+></script>
