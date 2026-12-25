@@ -8,7 +8,7 @@ back: '/terms'
 
 ## 1. Information Collection
 
-This website uses analytics tools such as **PostHog** and **Umami** to better understand user behavior and improve the site experience.
+This website uses analytics tools such as **Umami** to better understand user behavior and improve the site experience.
 As part of this, we may collect the following information:
 
 - IP addresses
@@ -22,7 +22,7 @@ The information collected is strictly used for analytical purposes to help us un
 
 ## 3. Cookies
 
-Our analytics tools, such as PostHog, may place cookies on your device to track your sessions across visits. You can control or disable these cookies via your browser settings.
+Our analytics tools may place cookies on your device to track your sessions across visits. You can control or disable these cookies via your browser settings.
 
 ## 4. Contact Us
 

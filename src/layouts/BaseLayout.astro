@@ -2,7 +2,6 @@
 import type { SiteMeta } from '@/types/config'
 import BaseHead from '@/components/BaseHead.astro'
 import { Footer, Header, ThemeProvider } from '@/components/basic'
-import PostHog from '@/components/posthog.astro'
 import { cn } from '@/utils'
 import config from '@/site-config'
 
@@ -29,7 +28,6 @@ const {
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
     <ThemeProvider />
-    <PostHog />
   </head>
 
   <body class='flex justify-center bg-background text-foreground' {...props}>
